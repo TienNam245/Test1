@@ -1,0 +1,97 @@
+﻿@model IEnumerable<Test1.Models.HocPhan>
+@{
+    ViewData["Title"] = "Đăng ký học phần";
+    var sinhVien = ViewBag.SinhVien as Test1.Models.SinhVien;
+}
+
+<h1>ĐĂNG KÝ HỌC PHẦN</h1>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-3">
+            <div class="card-header bg-primary text-white">
+                <h5>Danh sách học phần đã chọn</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.Any())
+                {
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Mã HP</th>
+                                <th>Tên học phần</th>
+                                <th>Số tín chỉ</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.MaHP</td>
+                                    <td>@item.TenHP</td>
+                                    <td>@item.SoTinChi</td>
+                                    <td>
+                                        <a asp-action="XoaKhoiGio" asp-route-id="@item.MaHP" class="btn btn-danger btn-sm"
+                                           onclick="return confirm('Bạn có chắc muốn xóa?')">Xóa</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th colspan="2" class="text-end">Tổng số tín chỉ:</th>
+                                <th>@Model.Sum(h => h.SoTinChi)</th>
+                                <th></th>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                    <form asp-action="LuuDangKy" method="post">
+                        <button type="submit" class="btn btn-success" onclick="return confirm('Xác nhận lưu đăng ký?')">
+                            Lưu đăng ký
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">Tiếp tục đăng ký</a>
+                    </form>
+                }
+                else
+                {
+                    <p class="text-center">Chưa có học phần nào được chọn</p>
+                    <a asp-action="Index" class="btn btn-primary">Quay lại danh sách học phần</a>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5>Thông tin sinh viên</h5>
+            </div>
+            <div class="card-body">
+                @if (sinhVien != null)
+                {
+                    <p><strong>MSSV:</strong> @sinhVien.MaSV</p>
+                    <p><strong>Họ tên:</strong> @sinhVien.HoTen</p>
+                    <p><strong>Ngày sinh:</strong> @(sinhVien.NgaySinh?.ToString("dd/MM/yyyy"))</p>
+                    <p><strong>Ngành:</strong> @(sinhVien.NganhHoc?.TenNganh)</p>
+                }
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header bg-warning">
+                <h5>Thông tin đăng ký</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Số học phần:</strong> @Model.Count()</p>
+                <p><strong>Tổng tín chỉ:</strong> @Model.Sum(h => h.SoTinChi)</p>
+            </div>
+        </div>
+    </div>
+</div>

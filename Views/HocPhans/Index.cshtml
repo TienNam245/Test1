@@ -1,0 +1,40 @@
+﻿@model IEnumerable<Test1.Models.HocPhan>
+
+@{
+    ViewData["Title"] = "Danh sách học phần";
+}
+
+<h1>DANH SÁCH HỌC PHẦN</h1>
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.MaHP)</th>
+            <th>@Html.DisplayNameFor(model => model.TenHP)</th>
+            <th>@Html.DisplayNameFor(model => model.SoTinChi)</th>
+            <th>@Html.DisplayNameFor(model => model.Soluong)</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.MaHP)</td>
+                <td>@Html.DisplayFor(modelItem => item.TenHP)</td>
+                <td>@Html.DisplayFor(modelItem => item.SoTinChi)</td>
+                <td>@Html.DisplayFor(modelItem => item.Soluong)</td>
+                <td>
+                    @if (Context.Session.GetString("MaSV") != null)
+                    {
+                        <a asp-action="DangKy" asp-route-id="@item.MaHP" class="btn btn-success btn-sm">Đăng ký</a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Login" asp-action="Index" class="btn btn-warning btn-sm">Đăng nhập để ĐK</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
